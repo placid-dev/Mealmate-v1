@@ -109,8 +109,21 @@ def create_food_funds_table():
                 )
         ;
         """)
+        
+# 6. MIGRATION LOG (so the JSON import can never run twice)
+def create_schema_migrations_table():
+    with closing(connect()) as conn, conn:
+        conn.execute("""
+        --sql
+         CREATE TABLE IF NOT EXISTS schema_migrations(
+                    name       TEXT PRIMARY KEY,
+                    applied_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                )
+        ;
+        """)
 
-#6. DATABASE INITIALIZATION
+
+#7. DATABASE INITIALIZATION
 def initialize_database():
     create_users_table()
     create_purchases_table()
