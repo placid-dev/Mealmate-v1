@@ -90,8 +90,27 @@ def create_daily_summaries_table():
                     );
                     """
                     cursor.execute(create_daily_sumarries_sql)
-                    
-#5. DATABASE INITIALIZATION
+
+# 5. FOOD FUNDS TABLE (replaces food_funds.json: weekly / monthly tracking)
+def create_food_funds_table():
+    with closing(connect()) as conn, conn:
+        conn.execute("""
+        --sql
+        CREATE TABLE IF NOT EXISTS food_funds(
+                    fund_id            INTEGER PRIMARY KEY AUTOINCREMENT,
+                    user_id            INTEGER UNIQUE NOT NULL,
+                    monthly_budget     REAL NOT NULL DEFAULT 0,
+                    monthly_spent      REAL NOT NULL DEFAULT 0,
+                    weekly_budget      REAL NOT NULL DEFAULT 0,
+                    weekly_spent       REAL NOT NULL DEFAULT 0,
+                    last_weekly_reset  DATE,
+                    last_monthly_reset DATE,
+                    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
+                )
+        ;
+        """)
+
+#6. DATABASE INITIALIZATION
 def initialize_database():
     create_users_table()
     create_purchases_table()
