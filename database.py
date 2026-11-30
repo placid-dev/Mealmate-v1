@@ -149,4 +149,4 @@ def initialize_database():
 
 if __name__ == "__main__":
     initialize_database()
-    print(f"[SYSTEM]: Mealmate schema initialized and verified: {get_db_path()}")
+    print(f"[SYSTEM]: Mealmate schema initialized and verified, Hehe: {get_db_path()}")
